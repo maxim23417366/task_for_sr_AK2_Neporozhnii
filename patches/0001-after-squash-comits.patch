@@ -1,0 +1,82 @@
+From e16fb4cf5b3d1072c7565d767b7eb1dbab057c47 Mon Sep 17 00:00:00 2001
+From: Sergii Piatakov <sergii.piatakov@globallogic.com>
+Date: Thu, 15 Nov 2018 15:43:25 +0200
+Subject: [PATCH 1/2] add a multiplication operation
+
+Add a member-function which performs multiplication of two float point
+digits.
+
+Signed-off-by: lazyotter <max.n.200206@gmail.com>
+---
+ calculator.cpp | 5 +++++
+ calculator.h   | 1 +
+ 2 files changed, 6 insertions(+)
+
+diff --git a/calculator.cpp b/calculator.cpp
+index 498f7b9..2d5e58a 100644
+--- a/calculator.cpp
++++ b/calculator.cpp
+@@ -9,3 +9,8 @@ int Calculator::Sub (double a, double b)
+ {
+     return Add (a, -b);
+ }
++
++int Calculator::Mul (double a, double b)
++{
++    return a * b + 0.5;
++}
+diff --git a/calculator.h b/calculator.h
+index 3740907..fdf5ddd 100644
+--- a/calculator.h
++++ b/calculator.h
+@@ -6,6 +6,7 @@ class Calculator
+     public:
+         int Add (double, double);
+         int Sub (double, double);
++        int Mul (double, double);
+ };
+ 
+ #endif//CALCULATOR_H
+-- 
+2.43.0
+
+
+From bb20fdcd7a5472c51b19b5cc4d21e1e234a8ae2e Mon Sep 17 00:00:00 2001
+From: lazyotter <max.n.200206@gmail.com>
+Date: Fri, 17 Oct 2025 21:30:20 +0000
+Subject: [PATCH 2/2] add division operation and rounding improvements
+
+---
+ calculator.cpp | 6 ++++++
+ calculator.h   | 1 +
+ 2 files changed, 7 insertions(+)
+
+diff --git a/calculator.cpp b/calculator.cpp
+index 2d5e58a..8781b82 100644
+--- a/calculator.cpp
++++ b/calculator.cpp
+@@ -14,3 +14,9 @@ int Calculator::Mul (double a, double b)
+ {
+     return a * b + 0.5;
+ }
++int Calculator::Div(double a, double b)
++{
++	if (b == 0)
++		throw std::invalid_argument("Division by zero!");
++	return a / b + 0.5;
++}
+diff --git a/calculator.h b/calculator.h
+index fdf5ddd..8dd2454 100644
+--- a/calculator.h
++++ b/calculator.h
+@@ -7,6 +7,7 @@ class Calculator
+         int Add (double, double);
+         int Sub (double, double);
+         int Mul (double, double);
++	int Div (double, double)
+ };
+ 
+ #endif//CALCULATOR_H
+-- 
+2.43.0
+
